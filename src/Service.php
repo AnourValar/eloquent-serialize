@@ -40,6 +40,13 @@ class Service
     /**
      * Unpack
      *
+     * SECURITY: pass only a package that this application has created with serialize()
+     * and kept in a trusted place (queue, database, cache, server-side session).
+     * Never pass a value that a client can change (request input, cookie, header, form field, URL):
+     * the string goes to PHP's unserialize(), so a crafted value leads to arbitrary code execution,
+     * and the package itself defines the model class and the SQL of the query.
+     * If a package has to pass through a client, encrypt it first (see "Security" in README.md).
+     *
      * @param mixed $package
      * @throws \LogicException
      * @return \Illuminate\Database\Eloquent\Builder
